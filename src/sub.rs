@@ -17,9 +17,9 @@ impl<U: Unsigned, B: Bit> TSub<UTerm> for UInt<U, B> {
 impl<Ul: Unsigned, Ur: Unsigned> TSub<UInt<Ur, B0>> for UInt<Ul, B0>
 where
     Ul: TSub<Ur>,
-    Sub<Ul, Ur>: TCombine<B0>
+    Sub<Ul, Ur>: TReduce<B0>
 {
-    type Output = Combine<Sub<Ul, Ur>, B0>;
+    type Output = Reduce<Sub<Ul, Ur>, B0>;
 }
 
 impl<Ul: Unsigned, Ur: Unsigned> TSub<UInt<Ur, B0>> for UInt<Ul, B1>
@@ -40,7 +40,7 @@ where
 impl<Ul: Unsigned, Ur: Unsigned> TSub<UInt<Ur, B1>> for UInt<Ul, B1>
 where
     Ul: TSub<Ur>,
-    Sub<Ul, Ur>: TCombine<B0>
+    Sub<Ul, Ur>: TReduce<B0>
 {
-    type Output = Combine<Sub<Ul, Ur>, B0>;
+    type Output = Reduce<Sub<Ul, Ur>, B0>;
 }

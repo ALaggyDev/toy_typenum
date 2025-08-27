@@ -2,13 +2,14 @@ use std::marker::PhantomData;
 
 mod add;
 mod sub;
-mod combine;
+mod reduce;
+pub mod type_op_test;
 pub mod array;
 pub mod consts;
 
 pub use add::*;
 pub use sub::*;
-pub use combine::*;
+pub use reduce::*;
 
 pub struct B0;
 pub struct B1;

@@ -1,8 +1,14 @@
 use std::{
-    any::type_name, mem::MaybeUninit, ops::{Deref, DerefMut}, vec
+    any::type_name,
+    mem::MaybeUninit,
+    ops::{Deref, DerefMut},
+    vec,
 };
 
-use toy_typenum::{array::{from_elem, GenericArray}, *};
+use toy_typenum::{
+    array::{GenericArray, from_elem},
+    *,
+};
 
 fn main() {
     println!("Hello, world!");
@@ -13,7 +19,7 @@ fn main() {
 fn do_test() {
     println!("{}", consts::U61::USIZE);
     println!("{}", <Add<consts::U91, consts::U121>>::USIZE);
-    
+
     println!("{}", <Sub<consts::U91, consts::U90>>::USIZE);
 
     println!("{}", size_of::<GenericArray<u8, consts::U41>>());
@@ -49,14 +55,14 @@ fn do_test() {
     hahahaa(lol);
     hahahaa(lol);
 
-    [2,2].into_iter();
+    [2, 2].into_iter();
 
     let mut array_2 = from_elem::<_, consts::U10>(5);
+
+    type_op_test::real_test();
 }
 
-fn hahahaa(lol: [u32; 3]) {
-
-}
+fn hahahaa(lol: [u32; 3]) {}
 
 #[derive(Clone, Debug)]
 struct Element {
