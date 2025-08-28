@@ -27,6 +27,16 @@ type_operators! {
         }
     }
 
+    (Mul) TMul(UInt, UInt): UInt {
+        forall (Ul: UInt) {
+            [Ul, UTerm] => UTerm
+        }
+        forall (Ul: UInt, Ur: UInt) {
+            [Ul, (B0 Ur)] => (B0 (# Ul Ur))
+            [Ul, (B1 Ur)] => (@TAdd (B0 (# Ul Ur)) Ul)
+        }
+    }
+
     (Eq) TEq(UInt, UInt): Bool {
         [UTerm, UTerm] => True
         forall (U: UInt) {
@@ -195,6 +205,7 @@ macro_rules! t_arr {
 
 pub fn real_test() {
     println!("{}", <Add<U4, U7> as UInt>::reify());
+    println!("{}", <Mul<U4, U7> as UInt>::reify());
 
     test_array();
     test_bool();
