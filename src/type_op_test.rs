@@ -96,6 +96,26 @@ type_operators! {
         ANode(Array, Array), // left array & right array
     }
 
+    (CreateArray) TCreateArray(UInt): Array {
+        [(B1 UTerm)] => ATerm
+        forall (U: UInt) {
+            [(B0 U)] => (ANode (# U) (# U))
+            [(B1 U)] => (ANode (# (@TAdd U U1)) (# U))
+        }
+    }
+
+    (CreateArrayWithDefault) TCreateArrayWithDefault(UInt, All): Array {
+        forall (V: All) {
+            [(B1 UTerm), V] => (AItem V)
+            forall (U: UInt) {
+                [(B0 U), V] => (ANode (# U V) (# U V))
+                // [(B1 U), V] => (ANode (# (@TAdd U U1) V) (# U V))
+                [(B1 (B0 U)), V] => (ANode (# (B1 U) V) (# (B0 U) V))
+                [(B1 (B1 U)), V] => (ANode (# (@TAdd (B1 U) U1) V) (# (B1 U) V))
+            }
+        }
+    }
+
     (Select) TSelect(Array, UInt): All {
         forall (Val: All) {
             [(AItem Val), UTerm] => Val
@@ -111,6 +131,7 @@ type_operators! {
 
     (SetValue) TSetValue(Array, UInt, All): Array {
         forall (NewVal: All) {
+            [ATerm, UTerm, NewVal] => (AItem NewVal)
             forall (Val: All) {
                 [(AItem Val), UTerm, NewVal] => (AItem NewVal)
             }
@@ -204,6 +225,9 @@ fn test_bool() {
 
 fn test_loop() {
     println!("NEW TEST");
+
+    type OldArr = SetValue<CreateArrayWithDefault<U6, u8>, U1, char>;
+    println!("{:?}", type_name::<Select<OldArr, U0>>());
 
     type Arr = t_arr![U0, u16, u32, u64, u128];
 

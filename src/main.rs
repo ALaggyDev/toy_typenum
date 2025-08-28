@@ -60,6 +60,7 @@ fn do_test() {
     let mut array_2 = from_elem::<_, consts::U10>(5);
 
     type_op_test::real_test();
+    // ski::real_test();
 }
 
 fn hahahaa(lol: [u32; 3]) {}
